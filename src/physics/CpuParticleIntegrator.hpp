@@ -2,9 +2,9 @@
 #define CPUPARTICLEINTEGRATOR_HPP
 
 #include <vector>
-#include "physics/Integrator.hpp"
+#include "physics/ParticleIntegrator.hpp"
 
-class CpuParticleIntegrator : public Integrator 
+class CpuParticleIntegrator : public ParticleIntegrator
 {
 public:
     void step(std::vector<Particle>& particles, float dt) override;

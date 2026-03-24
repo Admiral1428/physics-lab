@@ -11,6 +11,7 @@ void Engine::run()
 {
     SDL_Event event;
     auto& particles = physics_system->getParticles();
+    auto& rigid_bodies = physics_system->getRigidBodies();
 
     while (!quit) {
         // delta time since last frame
@@ -38,13 +39,7 @@ void Engine::run()
         }
         
         double alpha = accumulator / PHYS_DT;  // Interpolation value between physics frames
-        renderer.render(WHITE, alpha, particles);
-
-        for (auto & p: particles)
-        {
-            auto &vel = p.getVelocity();
-            auto &pos = p.getPosition();
-        }
+        renderer.render(WHITE, alpha, particles, rigid_bodies);
     }
 }
 
