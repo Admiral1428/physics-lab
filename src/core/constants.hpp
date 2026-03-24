@@ -68,16 +68,27 @@ namespace Constants
     inline constexpr int SOLVER_ITERS = 8;
 
     // Constants for positional correction to prevent jitter and intersection
-    inline constexpr float SLOP = 0.001f;
-    inline constexpr float PCT = 1.2f;
-    inline constexpr float CLAMP_PEN = 0.8f;
-    inline constexpr float CLAMP_CORR = 1.0f;
+    inline constexpr float PARTICLE_SLOP = 0.001f;
+    inline constexpr float PARTICLE_PCT = 1.2f;
+    inline constexpr float PARTICLE_CLAMP_PEN = 0.8f;
+    inline constexpr float PARTICLE_CLAMP_CORR = 1.0f;
+
+    inline constexpr float BODY_SLOP = 0.001f;
+    inline constexpr float BODY_PCT = 0.2f;
+    inline constexpr float BODY_CLAMP_PEN = 0.8f;
+    inline constexpr float BODY_CLAMP_CORR_FAC = 0.1f;
 
     // Default gravity in meters per second squared
     inline constexpr float GRAV = 9.81f;
 
     // Velocity threshold below which to not allow bounce on boundaries
     inline constexpr float VEL_THRESHOLD = 0.1f;
+
+    // Default attributes for rigid body
+    inline constexpr float BODY_MASS = 1.0f;
+    inline constexpr float BODY_INERTIA = 1.0f;
+    inline constexpr float BODY_MU = 0.1f;  // static and dynamic friction coefficient
+    inline constexpr float BODY_RESTITUTION = 0.5f;  // 0 no bounce, 1 fully elastic (no energy loss)
 
 }
 

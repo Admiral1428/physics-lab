@@ -5,6 +5,7 @@
 #include "fileio/SceneLoader.hpp"
 #include "physics/PhysicsSystem.hpp"
 #include "physics/CpuParticleIntegrator.hpp"
+#include "physics/CpuRigidBodyIntegrator.hpp"
 #include "physics/Particle.hpp"
 #include <SDL3/SDL.h>
 
@@ -18,14 +19,22 @@ int main()
         Renderer renderer(window.getRenderer());
 
         // Smart pointers for physics integrator and system
-        auto integrator = std::make_unique<CpuParticleIntegrator>();
-        auto physics_system = std::make_unique<PhysicsSystem>(std::move(integrator));
+        auto particle_integrator = std::make_unique<CpuParticleIntegrator>();
+        auto rigid_body_integrator = std::make_unique<CpuRigidBodyIntegrator>();
+        auto physics_system = std::make_unique<PhysicsSystem>(std::move(particle_integrator), std::move(rigid_body_integrator));
 
         // Get particles for system
         std::vector<Particle> particles = loadParticles("input.json");
         for (const auto & p : particles)
         {
             physics_system->addParticle(p);
+        }
+
+        // Get rigid bodies for system
+        std::vector<RigidCircle> rigid_circles = loadRigidCircles("input.json");
+        for (const auto & rc : rigid_circles)
+        {
+            physics_system->addRigidCircle(rc);
         }
 
         Engine engine(renderer, std::move(physics_system));
